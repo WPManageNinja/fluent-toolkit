@@ -62,6 +62,11 @@ Rank Math (1.0.280 ships 0.5.0) loads the adapter as a plain Composer library fr
 - The mobile breakpoint is `782px` (matches WP admin).
 - Icon colors in the dashboard settings list: indigo / violet / amber — see `.ft-setting-icon--*` in `src/style.scss`.
 
+## Code Comments
+- Do not add inline comments that restate what the code does or describe the edit history (e.g., "updated", "fixed", "now uses").
+- Only add a comment when explaining a non-obvious *why* or a constraint that isn't clear from the code, types, or tests.
+- Remove unused or leftover comments in lines you touch.
+
 ## Translations
 
 Use translations consistently: `__('text', 'fluent-toolkit')` in PHP and `$t('text')` in Vue. Do not split a sentence across several `$t()` calls or concatenate a `$t()` result with a value; use placeholders (`$t('Update to %s', version)`, `$_n('%s update', '%s updates', n)`) and `$_x('Ready', 'MCP status')` when one English word needs different translations in different places. Vue strings reach translators through the generated `Classes/TransStrings.php`, localized as `fluentToolkitVars.i18n`: after adding or changing `$t()` / `$_n()` / `$_x()` strings run `pnpm run translate` and commit the regenerated map (`build.sh` regenerates it before linting, so the zip is always current, but a stale committed map drifts from what ships). Put a `<!-- translators: ... -->` or `// translators: ...` comment on the line directly above any string with placeholders (and `/* translators: ... */` above PHP `sprintf(__())`); the lint fails on a placeholder string without one, on em/en dashes in UI text, and on keys with leading or trailing whitespace. Paragraphs of 120+ characters go in `src/reservedWords.json` under a short `Snake_Case_Key` and the template calls `$t('Snake_Case_Key')`. See `docs/js-translations.md`.
