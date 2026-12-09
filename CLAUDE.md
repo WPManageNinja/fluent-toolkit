@@ -66,6 +66,7 @@ Rank Math (1.0.280 ships 0.5.0) loads the adapter as a plain Composer library fr
 - Do not add inline comments that restate what the code does or describe the edit history (e.g., "updated", "fixed", "now uses").
 - Only add a comment when explaining a non-obvious *why* or a constraint that isn't clear from the code, types, or tests.
 - Remove unused or leftover comments in lines you touch.
+- This rule does not apply to required comments: `translators:` comments for strings with placeholders, and tool directives such as `phpcs:ignore` or `eslint-disable`. Add and keep them.
 
 ## Translations
 
