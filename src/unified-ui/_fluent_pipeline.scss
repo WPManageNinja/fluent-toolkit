@@ -1,0 +1,13 @@
+/* ── Fluent Pipeline ─────────────────────────────────────── */
+
+// Pipeline's sticky bars sit below the WP admin bar (32px, 46px on mobile),
+// which the unified UI hides, so pin them to the top instead.
+.fluent_uui.fui_app_fluent-pipeline #fpl_admin_app_wrapper {
+  .fpl_top_bar {
+    top: 0;
+  }
+
+  .fpl_settings_workspace__header {
+    top: var(--fpl-topbar-height);
+  }
+}
