@@ -10,4 +10,25 @@
   .fpl_settings_workspace__header {
     top: var(--fpl-topbar-height);
   }
+
+  // Above 1100px Pipeline frames Settings (`.fpl_framed` on the wrapper): the
+  // workspace becomes its own scroller and starts below the top bar, so the
+  // header sticks at its top. The offset above would push it 56px further
+  // down, leaving a canvas band over it and hiding the first card's heading.
+  @media (min-width: 1100px) {
+    &.fpl_framed .fpl_settings_workspace__header {
+      top: 0;
+    }
+  }
+}
+
+// Pipeline pulls its app over WordPress's #wpcontent gutter (-20px, -10px at
+// 782px and below). The unified UI keeps a 20px gutter on desktop, which the
+// -20px cancels, but drops it entirely on mobile, so the -10px pushed the app
+// 10px off the left edge: the logo, the header and every card sat flush
+// against it.
+@media (max-width: 782px) {
+  .fluent_uui.fui_app_fluent-pipeline #fluent-pipeline-app {
+    margin-inline-start: 0;
+  }
 }
