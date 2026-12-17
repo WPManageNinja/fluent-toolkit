@@ -439,7 +439,7 @@ class MenuProviders
 
         if ($Acl::hasPermission('fluentform_dashboard_access') || $Acl::hasPermission('fluentform_settings_manager')) {
             $menuItems['fluent_forms'] = [
-                'title'    => __('Forms', 'fluent-toolkit'),
+                'title'    => self::formsLabel('Forms', __('Forms', 'fluent-toolkit')),
                 'url'      => $baseUrl . 'fluent_forms',
                 'icon_svg' => Icons::get('forms')
             ];
@@ -447,7 +447,7 @@ class MenuProviders
 
         if ($Acl::hasPermission('fluentform_entries_viewer')) {
             $menuItems['fluent_forms_all_entries'] = [
-                'title'    => __('Entries', 'fluent-toolkit'),
+                'title'    => self::formsLabel('Entries', __('Entries', 'fluent-toolkit')),
                 'url'      => $baseUrl . 'fluent_forms_all_entries',
                 'icon_svg' => Icons::get('entries')
             ];
@@ -455,7 +455,7 @@ class MenuProviders
 
         if ($Acl::hasPermission('fluentform_view_payments')) {
             $menuItems['payments'] = [
-                'title'    => __('Payments', 'fluent-toolkit'),
+                'title'    => self::formsLabel('Payments', __('Payments', 'fluent-toolkit')),
                 'url'      => $baseUrl . 'fluent_forms_payment_entries',
                 'icon_svg' => Icons::get('money')
             ];
@@ -463,12 +463,12 @@ class MenuProviders
 
         if ($Acl::hasPermission('fluentform_settings_manager')) {
             $menuItems['fluent_forms_transfer'] = [
-                'title'    => __('Tools', 'fluent-toolkit'),
+                'title'    => self::formsLabel('Tools', __('Tools', 'fluent-toolkit')),
                 'url'      => $baseUrl . 'fluent_forms_transfer',
                 'icon_svg' => Icons::get('tools')
             ];
             $menuItems['fluent_forms_add_ons'] = [
-                'title'    => __('Integrations', 'fluent-toolkit'),
+                'title'    => self::formsLabel('Integrations', __('Integrations', 'fluent-toolkit')),
                 'url'      => $baseUrl . 'fluent_forms_add_ons',
                 'icon_svg' => Icons::get('integrations')
             ];
@@ -476,7 +476,7 @@ class MenuProviders
 
         if ($Acl::hasPermission('fluentform_settings_manager')) {
             $menuItems['fluent_forms_settings'] = [
-                'title'    => __('Global Settings', 'fluent-toolkit'),
+                'title'    => self::formsLabel('Global Settings', __('Global Settings', 'fluent-toolkit')),
                 'url'      => $baseUrl . 'fluent_forms_settings#settings',
                 'icon_svg' => Icons::get('settings')
             ];
@@ -484,7 +484,7 @@ class MenuProviders
 
         if ($Acl::hasPermission('fluentform_dashboard_access') || $Acl::hasPermission('fluentform_settings_manager')) {
             $menuItems['fluent_forms_docs'] = [
-                'title'    => __('Support', 'fluent-toolkit'),
+                'title'    => self::formsLabel('Support', __('Support', 'fluent-toolkit')),
                 'url'      => $baseUrl . 'fluent_forms_docs',
                 'icon_svg' => Icons::get('docs')
             ];
@@ -504,6 +504,22 @@ class MenuProviders
         }
 
         return $menuItems;
+    }
+
+    /**
+     * A Fluent Forms menu label in the site language.
+     * Fluent Forms' own translation is used when it has one, so the menu matches the plugin's screens.
+     *
+     * @param string $label    The label as Fluent Forms registers it.
+     * @param string $hubLabel The same label in FluentHub's translation.
+     * @return string
+     */
+    private static function formsLabel($label, $hubLabel)
+    {
+        // phpcs:ignore WordPress.WP.I18n -- looked up in Fluent Forms' catalog, not extracted here
+        $formsLabel = translate($label, 'fluentform');
+
+        return $formsLabel !== $label ? $formsLabel : $hubLabel;
     }
 
     public static function getNinjaTablesMenu()
