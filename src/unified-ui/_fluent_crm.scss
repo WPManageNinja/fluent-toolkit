@@ -7,10 +7,25 @@ body .fcrm_topbar {
 .fluent_uui {
   .fluentcrm-app.is-settings-page {
     margin-top: 0;
+    // Height of CRM's top bar, which sits above the settings screen. Left out
+    // of the heights below, the screen runs past the window by that much: the
+    // page gets a second scrollbar and the end of the content stays cut off.
+    --fui-crm-topbar-height: 57px;
+    @container fcrm-topbar-shell (max-width: 1024px) {
+      --fui-crm-topbar-height: 61px;
+    }
+    // CRM's notice bar keeps its 16px top margin with no notice in it. CRM
+    // cancels that with a -16px margin on the app, which this file drops.
+    > .fcrm_mt_16:empty {
+      margin-top: 0;
+    }
     .fluentcrm-body {
       position: relative;
-      height: 100vh;
+      height: calc(100vh - var(--fui-crm-topbar-height));
       margin-top: 0;
+      > .fcrm_settings {
+        min-height: calc(100vh - var(--fui-crm-topbar-height));
+      }
     }
     .fcrm_settings_inner {
       padding-left: 271px;
@@ -20,19 +35,22 @@ body .fcrm_topbar {
     }
     .fcrm_settings_content {
       .fcrm_settings {
-        max-height: 100vh;
-        min-height: 100vh;
+        max-height: calc(100vh - var(--fui-crm-topbar-height));
+        min-height: calc(100vh - var(--fui-crm-topbar-height));
       }
     }
   }
   .fcrm_settings_sidebar {
     left: 0;
-    height: 100vh;
+    height: calc(100vh - var(--fui-crm-topbar-height));
   }
 
   &.fui-hide-app-headers {
     .fcrm_topbar {
       display: none;
+    }
+    .fluentcrm-app.is-settings-page {
+      --fui-crm-topbar-height: 0px;
     }
   }
 
@@ -46,14 +64,14 @@ body .fcrm_topbar {
     .fcrm_settings_sidebar {
       position: absolute;
       left: -160px;
-      height: calc(100vh - 57px);
+      height: calc(100vh - 57px - var(--fui-crm-topbar-height));
       padding-bottom: 64px;
       &.is-open {
         left: 0;
       }
     }
     .fcrm_settings_menu_overlay {
-      height: calc(100vh - 57px);
+      height: calc(100vh - 57px - var(--fui-crm-topbar-height));
     }
     .fluentcrm-app.is-settings-page {
       .fcrm_settings_inner {
